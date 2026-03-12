@@ -1,4 +1,5 @@
 import { InputComponent } from "@/components/inputComponent";
+import { EmailRegex } from "@/utils/email-regex";
 import { useRouter, type Href } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
@@ -7,24 +8,36 @@ import { Text, View, StyleSheet, TouchableOpacity } from "react-native";
 export default function Login() {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
-  const [isError, setIsError] = useState<boolean>(false);
+  const [isError, setIsError] = useState<string>("");
 
   const router = useRouter();
 
-  //FAZER A LÓGICA PARA NAVEGAR PARA O DASHBOARD
   const handlerLogin = () => {
-    //REGRAS PARA IR PARA A PRÓXIMA TELA
-    //1 - OS CAMPOS NÃO PODEM FICAR VAZIOS
-    //2 - O EMAIL DEVE SER UM EMAIL VÁLIDO, OU SEJA, VERIFICAR SE TEM O '@' NO TEXTO
-    //3 - A SENHA DEVE TER NO MINIMO 6 CARACTERES
-    //4 - USUÁRIO E SENHA DEVE SER IGUAL A: boanoite.punpun@gmail.com e BoanoitePunpun
-    //5 - APÓS CONTEMPLAR TODAS AS REGRAS, FAZER A NAVEGAÇÃO PARA A PRÓXIMA TELA
-    //CASO ALGUMA REGRA SEJA QUEBRADA, DEVE APARECER UMA MENSAGEM DE ERRO.
+    if (email === "" || password === "") {
+      setIsError("Campos não podem ficar vazios.");
+      return;
+    }
+    const isEmail = EmailRegex(email);
+
+    if (!isEmail) {
+      setIsError("Email precisa ser válido");
+      return;
+    }
+    if (password.length < 6) {
+      setIsError("Senha deve ter minimo de 6 caracteres");
+      return;
+    }
+    if (
+      email !== process.env.EXPO_PUBLIC_EMAIL ||
+      password !== process.env.EXPO_PUBLIC_PASSWORD
+    ) {
+      setIsError("Usuário e/ou Senha incorretos.");
+      return;
+    }
+    setIsError("");
     router.replace("/(tabs)/dashboard" as Href);
   };
 
-  //NOTE QUE TEMOS UMA TAG CHAMADA 'InputComponent'. ESSE COMPONENTE ESTA NA PASTA COMPONENTE.
-  //VÁ ATÉ A PASTA COMPONENTE E COMPLETE O CÓDIGO DO ARQUIVO PARA QUE FUNCIONE.
   return (
     <View style={styles.container}>
       <Text style={styles.title}>ExpoFlix</Text>
@@ -76,6 +89,7 @@ const styles = StyleSheet.create({
   errorMessage: {
     alignSelf: "center",
     color: "#F5482F",
+    fontSize: 18,
   },
   button: {
     backgroundColor: "#86A16C",

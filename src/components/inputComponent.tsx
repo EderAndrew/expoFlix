@@ -5,17 +5,14 @@ import {
   KeyboardAvoidingView,
 } from "react-native";
 
-//COMPLETE OS TIPOS QUE ESTÃO FALTANDO NO PROPS
 type Props = {
-  placeholder: ;
+  placeholder: string;
   label: string;
   type: "email-address" | "default";
-  value: ;
+  value: string;
   setValue: (data: string) => void;
 };
 
-//COMPLETE OS PROPS DENTRO DO TextInput. PREENCHA CORRETAMENTE. E INSIRA O NOME DOS CAMPOS. 
-//LEMBRANDO QUE TODAS AS INFORMAÇÕES ESTÃO VINDO DO COMPONENTE PAI. AS INFORMAÇÕES TEM QUE SER DINÂMICAS.
 export const InputComponent = ({
   placeholder,
   label,
@@ -25,13 +22,14 @@ export const InputComponent = ({
 }: Props) => {
   return (
     <KeyboardAvoidingView>
-      <Text style={styles.label}>{}</Text>
+      <Text style={styles.label}>{label}</Text>
       <TextInput
-        style={}
-        placeholder={}
+        style={styles.input}
+        placeholder={placeholder}
         autoCapitalize="none"
-        keyboardType={}
-        value={}
+        keyboardType={type}
+        secureTextEntry={type === "default"}
+        value={value}
         onChangeText={(data: string) => setValue(data)}
       />
     </KeyboardAvoidingView>
