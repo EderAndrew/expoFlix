@@ -10,13 +10,11 @@ export default function Movie() {
 
   useEffect(() => {
     //COMPLETE O useEffect INSERINDO A FUNÇAO QUE CHAMA A LISTA DE FILMES
-    movieDetail();
   }, []);
 
   const movieDetail = async () => {
     const resp = await getMovieDetail(id as string);
     //COMPLETE O movieDetail PARA QUE O useState RECEBA OS DADOS DA API
-    setMovie(resp);
   };
   return (
     <>

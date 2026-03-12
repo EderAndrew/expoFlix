@@ -12,7 +12,9 @@ import axios from "axios";
 //EXPO_PUBLIC_API_KEY=chave-da-api-gerada-pelo-site
 //A SUA CHAVE É ÚNICA, NÃO MOSTRE PARA NINGUÉM.
 //ESSE ARQUIVO .env NÃO SOBE PARA O GITHUB, FICA APENAS NO SEU COMPUTADOR.
-export const api = axios.create({
+
+//EXPORTE A API
+const api = axios.create({
   baseURL: process.env.EXPO_PUBLIC_MOVIE_URL,
   timeout: 5000,
   params: {

@@ -1,6 +1,6 @@
 //AQUI FICA A TIPAGEM DA NOSSA API.
 //EXPORTE ESSA TIPAGEM
-export type APIMOVIES = {
+type APIMOVIES = {
   adult: boolean;
   backdrop_path: string;
   genre_ids?: number[];

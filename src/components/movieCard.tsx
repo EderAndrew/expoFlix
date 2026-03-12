@@ -4,7 +4,7 @@ import { View, Text, StyleSheet, Image, Pressable } from "react-native";
 
 //COMPLETE O PROPS movie PARA UTILIZAR A TIPAGEM DA API
 type Props = {
-  movie: APIMOVIES;
+  movie: ;
 };
 
 export const MovieCard = ({ movie }: Props) => {

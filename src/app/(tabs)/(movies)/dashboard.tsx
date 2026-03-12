@@ -11,13 +11,11 @@ export default function Dashboard() {
 
   useEffect(() => {
     //COMPLETE O useEffect PARA CARREGAR OS ITEMS NA TELA
-    loadMovies();
   }, []);
 
   const loadMovies = async () => {
     const data = await getMovies();
     //COMPLETE O loadMovies UTILIZANDO O useState
-    setMovies(data);
   };
   return (
     <SafeAreaView style={styles.container}>
