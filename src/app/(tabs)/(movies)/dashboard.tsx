@@ -3,7 +3,7 @@ import { getMovies } from "@/services/api_movies";
 import { APIMOVIES } from "@/types/api_movie.type";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Dashboard() {
@@ -21,7 +21,7 @@ export default function Dashboard() {
   };
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>Filmes</Text>
+      <Text style={styles.title}>ExpoFlix</Text>
       <FlatList
         data={movies}
         renderItem={({ item }) => <MovieCard movie={item} />}

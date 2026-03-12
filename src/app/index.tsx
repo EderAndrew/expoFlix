@@ -35,7 +35,7 @@ export default function Login() {
       return;
     }
     setIsError("");
-    router.replace("/(tabs)/dashboard" as Href);
+    router.replace("/dashboard" as Href);
   };
 
   return (

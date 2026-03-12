@@ -30,7 +30,7 @@ export default function Movie() {
           headerTintColor: "#fff",
         }}
       />
-      <ScrollView style={{ backgroundColor: "#19244B" }}>
+      <ScrollView style={{ backgroundColor: "#19244B" }} key={+id}>
         <View style={styles.container}>
           <Image
             source={{
