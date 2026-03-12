@@ -53,19 +53,15 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   titleMovie: {
-    fontWeight: "500",
-    fontSize: 16,
+    
   },
   containerCard: {
-    flexDirection: "row",
-    gap: 4,
+    
   },
   image: {
-    width: 80,
-    height: 110,
+   
   },
   rank: {
-    flexDirection: "row",
-    gap: 4,
+    
   },
 });
